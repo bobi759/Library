@@ -20,8 +20,6 @@ createRoot(rootElement).render(
       <BrowserRouter>
         <Routes>
           <Route element={<Header />}>
-            <Route path="/" element={<App />} />
-            <Route path="/hello" element={<App />} />
             <Route path="*" element={<EmptyPage />} />
             <Route path="/profile" element={<ProfilePage />} />
           </Route>
