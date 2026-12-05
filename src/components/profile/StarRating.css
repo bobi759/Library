@@ -10,13 +10,13 @@
   background: none;
   font-size: 1.15rem;
   line-height: 1;
-  color: #d9ccb8;
+  color: var(--color-border);
   cursor: pointer;
   transition: color 0.1s ease, transform 0.1s ease;
 }
 
 .star.is-filled {
-  color: #e8a33d;
+  color: var(--color-accent);
 }
 
 .star-rating:not(.is-readonly) .star:hover {

@@ -4,14 +4,14 @@
   padding: 0;
   border: none;
   border-radius: 16px;
-  background: #fbf7f0;
-  color: #3a2316;
-  box-shadow: 0 20px 50px rgba(58, 35, 22, 0.35);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 20px 50px rgba(59, 29, 20, 0.35);
   text-align: left;
 }
 
 .modal::backdrop {
-  background: rgba(30, 18, 11, 0.55);
+  background: rgba(59, 29, 20, 0.55);
   backdrop-filter: blur(2px);
 }
 
@@ -37,13 +37,13 @@
   justify-content: space-between;
   align-items: center;
   padding: 1.25rem 1.5rem;
-  border-bottom: 1px solid #e2d6c3;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .modal__header h2 {
   margin: 0;
   font-size: 1.3rem;
-  color: #3a2316;
+  color: var(--color-text);
 }
 
 .modal__close {
@@ -57,18 +57,18 @@
   background: none;
   font-size: 1.6rem;
   line-height: 1;
-  color: #6b4a36;
+  color: var(--color-text-muted);
   cursor: pointer;
   border-radius: 8px;
 }
 
 .modal__close:focus-visible {
-  outline: 2px solid #6b4a36;
+  outline: 2px solid var(--color-text-muted);
   outline-offset: 2px;
 }
 
 .modal__close:hover {
-  background: #efe3d0;
+  background: var(--color-border);
 }
 
 .modal__body {
@@ -84,7 +84,7 @@
   justify-content: flex-end;
   gap: 0.75rem;
   padding: 1rem 1.5rem;
-  border-top: 1px solid #e2d6c3;
+  border-top: 1px solid var(--color-border);
 }
 
 .modal__footer .profile-btn {
@@ -101,12 +101,12 @@
 .field__label {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #3a2316;
+  color: var(--color-text);
 }
 
 .field__hint {
   font-size: 0.75rem;
-  color: #6b4a36;
+  color: var(--color-text-muted);
 }
 
 .field input,
@@ -115,11 +115,11 @@
   width: 100%;
   box-sizing: border-box;
   padding: 0.55rem 0.75rem;
-  border: 1px solid #e2d6c3;
+  border: 1px solid var(--color-border);
   border-radius: 8px;
-  background: #fff;
+  background: var(--color-field);
   font-size: 0.95rem;
-  color: #3a2316;
+  color: var(--color-text);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -131,12 +131,12 @@
 .field textarea:focus,
 .field__prefixed:focus-within {
   outline: none;
-  border-color: #6b4a36;
-  box-shadow: 0 0 0 3px rgba(107, 74, 54, 0.15);
+  border-color: var(--color-text-muted);
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
 }
 
 .field input:user-invalid {
-  border-color: #c0392b;
+  border-color: var(--color-error);
 }
 
 /* "@" in front of the username */
@@ -147,7 +147,7 @@
 }
 
 .field__prefixed span {
-  color: #6b4a36;
+  color: var(--color-text-muted);
 }
 
 .field .field__prefixed input {
@@ -158,14 +158,14 @@
 
 /* Locked username */
 .field__prefixed.is-locked {
-  background: #f1ebe1;
-  color: #6b4a36;
+  background: var(--color-bg);
+  color: var(--color-text-muted);
   cursor: not-allowed;
 }
 
 .field__prefixed.is-locked input {
   background: transparent;
-  color: #6b4a36;
+  color: var(--color-text-muted);
   cursor: not-allowed;
 }
 
@@ -173,7 +173,7 @@
   width: 16px;
   height: 16px;
   flex-shrink: 0;
-  color: #6b4a36;
+  color: var(--color-text-muted);
 }
 
 /* Avatar preview next to the URL field */
@@ -188,8 +188,8 @@
   height: 64px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid #3a2316;
-  background: #efe3d0;
+  border: 2px solid var(--color-text);
+  background: var(--color-border);
   flex-shrink: 0;
 }
 
@@ -200,10 +200,11 @@
 /* ---------- Buttons ---------- */
 /* ".modal" prefix so this wins over .profile-btn in ProfilePage.css */
 .modal .profile-btn--primary {
-  background: #3a2316;
-  color: #fff;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
 }
 
 .modal .profile-btn--primary:hover {
-  background: #52331f;
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
 }

@@ -1,10 +1,4 @@
 .profile-page {
-  --brown: #3a2316;
-  --brown-soft: #6b4a36;
-  --card-bg: #fbf7f0;
-  --line: #e2d6c3;
-  --gold: #e8a33d;
-
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
@@ -22,8 +16,8 @@
   flex-direction: column;
   gap: 1.5rem;
   padding: 1.75rem 1.5rem;
-  background: var(--card-bg);
-  border: 1px solid var(--line);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 16px;
 }
 
@@ -33,7 +27,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--brown-soft);
+  color: var(--color-text-muted);
 }
 
 /* ---------- Profile card ---------- */
@@ -44,7 +38,7 @@
   text-align: center;
   gap: 0.35rem;
   padding-bottom: 1.5rem;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .profile-card__avatar {
@@ -52,27 +46,27 @@
   height: 140px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid var(--brown);
+  border: 3px solid var(--color-text);
   margin-bottom: 0.5rem;
 }
 
 .profile-card__name {
   margin: 0;
   font-size: 1.5rem;
-  color: var(--brown);
+  color: var(--color-text);
 }
 
 .profile-card__username,
 .profile-card__joined {
   margin: 0;
   font-size: 0.85rem;
-  color: var(--brown-soft);
+  color: var(--color-text-muted);
 }
 
 .profile-card__bio {
   margin: 0.5rem 0 0.25rem;
   font-size: 0.9rem;
-  color: #4a3a2e;
+  color: var(--color-text);
 }
 
 .profile-card__genres {
@@ -88,8 +82,8 @@
 .genre-tag {
   padding: 0.2rem 0.75rem;
   border-radius: 9999px;
-  background: #efe3d0;
-  color: var(--brown);
+  background: var(--color-border);
+  color: var(--color-text);
   font-size: 0.78rem;
 }
 
@@ -97,9 +91,9 @@
   width: 100%;
   padding: 0.5rem 1.1rem;
   border-radius: 8px;
-  border: 1px solid var(--brown);
+  border: 1px solid var(--color-primary);
   background: transparent;
-  color: var(--brown);
+  color: var(--color-primary);
   font: inherit;
   font-size: 0.9rem;
   cursor: pointer;
@@ -107,15 +101,15 @@
 }
 
 .profile-btn:hover {
-  background: var(--brown);
-  color: #fff;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
 }
 
 /* ---------- Progress bars (challenge + books) ---------- */
 .progress {
   height: 10px;
   border-radius: 9999px;
-  background: var(--line);
+  background: var(--color-border);
   overflow: hidden;
 }
 
@@ -126,14 +120,14 @@
 .progress__bar {
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--brown-soft), var(--brown));
+  background: linear-gradient(90deg, var(--color-accent), var(--color-primary));
   transition: width 0.4s ease;
 }
 
 /* ---------- Reading challenge ---------- */
 .reading-challenge {
   padding-bottom: 1.5rem;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .reading-challenge__count {
@@ -142,25 +136,25 @@
   gap: 0.3rem;
   margin: 0 0 0.5rem;
   font-size: 0.9rem;
-  color: #4a3a2e;
+  color: var(--color-text);
 }
 
 .reading-challenge__count strong {
   font-size: 1.6rem;
-  color: var(--brown);
+  color: var(--color-text);
 }
 
 .reading-challenge__percent {
   margin-left: auto;
   font-size: 1.1rem;
   font-weight: 700;
-  color: var(--gold);
+  color: var(--color-primary);
 }
 
 .reading-challenge__status {
   margin: 0.5rem 0 0;
   font-size: 0.8rem;
-  color: var(--brown-soft);
+  color: var(--color-text-muted);
 }
 
 /* ---------- Stats ---------- */
@@ -177,7 +171,7 @@
   justify-content: space-between;
   align-items: baseline;
   padding: 0.45rem 0;
-  border-bottom: 1px dashed var(--line);
+  border-bottom: 1px dashed var(--color-border);
 }
 
 .profile-stats li:last-child {
@@ -186,19 +180,19 @@
 
 .profile-stats__label {
   font-size: 0.85rem;
-  color: var(--brown-soft);
+  color: var(--color-text-muted);
 }
 
 .profile-stats__value {
   font-weight: 700;
-  color: var(--brown);
+  color: var(--color-text);
 }
 
 /* ---------- Shelves ---------- */
 .shelf-tabs {
   display: flex;
   gap: 0.25rem;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--color-border);
   margin-bottom: 1.25rem;
 }
 
@@ -209,30 +203,30 @@
   background: none;
   font: inherit;
   font-size: 0.95rem;
-  color: var(--brown-soft);
+  color: var(--color-text-muted);
   cursor: pointer;
 }
 
 .shelf-tab:hover {
-  color: var(--brown);
+  color: var(--color-text);
 }
 
 .shelf-tab.is-active {
-  color: var(--brown);
+  color: var(--color-text);
   font-weight: 600;
-  border-bottom-color: var(--brown);
+  border-bottom-color: var(--color-text);
 }
 
 .shelf-tab__count {
   margin-left: 0.3rem;
   padding: 0 0.45rem;
   border-radius: 9999px;
-  background: #efe3d0;
+  background: var(--color-border);
   font-size: 0.75rem;
 }
 
 .shelf-empty {
-  color: var(--brown-soft);
+  color: var(--color-text-muted);
 }
 
 /* ---------- Book grid ---------- */
@@ -254,14 +248,14 @@
   aspect-ratio: 2 / 3;
   object-fit: cover;
   border-radius: 6px;
-  background: #e8dccb;
-  box-shadow: 0 4px 10px rgba(58, 35, 22, 0.15);
+  background: var(--color-border);
+  box-shadow: 0 4px 10px rgba(59, 29, 20, 0.15);
 }
 
 .book-card__title {
   margin: 0.6rem 0 0;
   font-size: 0.95rem;
-  color: var(--brown);
+  color: var(--color-text);
   line-height: 1.3;
   /* Always reserve exactly 2 lines; longer titles end with "…" */
   height: calc(2 * 1.3em);
@@ -275,7 +269,7 @@
 .book-card__author {
   margin: 0.15rem 0 0;
   font-size: 0.8rem;
-  color: var(--brown-soft);
+  color: var(--color-text-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -293,11 +287,11 @@
   justify-content: space-between;
   margin: 0.3rem 0 0;
   font-size: 0.75rem;
-  color: var(--brown-soft);
+  color: var(--color-text-muted);
 }
 
 .book-card__progress-text strong {
-  color: var(--brown);
+  color: var(--color-text);
 }
 
 /* ---------- Tablet / mobile: sidebar goes on top ---------- */
