@@ -1,0 +1,28 @@
+.star-rating {
+  display: inline-flex;
+  gap: 0.1rem;
+  margin-top: 0.4rem;
+}
+
+.star {
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: #d9ccb8;
+  cursor: pointer;
+  transition: color 0.1s ease, transform 0.1s ease;
+}
+
+.star.is-filled {
+  color: #e8a33d;
+}
+
+.star-rating:not(.is-readonly) .star:hover {
+  transform: scale(1.15);
+}
+
+.star-rating.is-readonly .star {
+  cursor: default;
+}

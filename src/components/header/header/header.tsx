@@ -1,35 +1,28 @@
 // src/components/Header.tsx
-import { Outlet, Link } from 'react-router'
-import "./Header.css"
-import ProfilePicture from '../profilePicture/profilePicture'
-import Notification from '../notification/notification'
-import SearchBar from '../searchBar/searchBar'
-import Logo from '../logo/logo'
-
+import { Outlet } from "react-router";
+import "./Header.css";
+import SearchBar from "../searchBar/SearchBar";
+import ProfilePicture from "../profilePicture/ProfilePicture";
+import Notification from "../notification/Notification";
+import Logo from "../logo/Logo";
 
 export default function Header() {
   return (
     <>
-    <header className="navbar-container">
+      <header className="navbar-container">
         <div className="navbar-content">
           {/* Left: Brand Logo & Title */}
-            <Logo/>
-
+          <Logo />
           {/* Center: Search Bar */}
           <form className="search-bar">
             {/* Search Magnifying Glass Icon */}
-
-            <SearchBar/>
-            
-            
+            <SearchBar />
           </form>
-
           {/* Right: Notification Bell & Profile Avatar */}
           <div className="navbar-actions">
-            
-            <Notification/>
+            <Notification />
 
-            <ProfilePicture/>
+            <ProfilePicture />
           </div>
         </div>
       </header>
@@ -37,7 +30,6 @@ export default function Header() {
       <main className="main-content">
         <Outlet />
       </main>
-
-      </>
-  )
+    </>
+  );
 }

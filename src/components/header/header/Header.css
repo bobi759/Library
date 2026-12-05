@@ -1,7 +1,7 @@
 /* Container bar with top and bottom borders */
 .navbar-container {
   width: 100%;
-  background-color: #ffffff;
+  background-color: #3A2316;
   border-bottom: 1px solid #e5e7eb;
   position: sticky;
   top: 0;
