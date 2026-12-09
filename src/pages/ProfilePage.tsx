@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ProfileSidebar from "../components/profile/ProfileSidebar";
 import ReadingChallenge from "../components/profile/ReadingChallenge";
 import BookCard from "../components/profile/BookCard";
@@ -9,6 +9,7 @@ import {
   type Shelf,
 } from "../data/MockProfile";
 import { useUser } from "../context/UserContext";
+import { userService } from "../hooks/userService";
 import "./ProfilePage.css";
 
 const SHELVES: { id: Shelf; label: string }[] = [
@@ -23,8 +24,23 @@ export default function ProfilePage() {
   const { user, setUser } = useUser();
   const [isEditing, setIsEditing] = useState(false);
 
+  useEffect(() => {
+    const controller = new AbortController();
+    userService
+      .getProfileBooks(controller.signal)
+      .then((loaded) => setBooks(loaded))
+      .catch(() => {
+        // Keep fallback mockBooks if backend is unavailable
+      });
+
+    return () => controller.abort();
+  }, []);
+
   function rateBook(id: number, rating: number | undefined) {
     setBooks((prev) => prev.map((b) => (b.id === id ? { ...b, rating } : b)));
+    userService.rateProfileBook(id, rating).catch(() => {
+      // Keep optimistic rating if persistence fails
+    });
   }
 
   const countOn = (shelf: Shelf) =>

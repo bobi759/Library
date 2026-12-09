@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useOutletContext } from "react-router";
 import { useBooks } from "../hooks/useBook";
-import type { Book } from "../hooks/bookService";
+import { bookService, type Book, type NewBookInput } from "../hooks/bookService";
 import { useUser } from "../context/UserContext";
 import type { HeaderOutletContext } from "../components/header/headerContext";
 import BookCover from "../components/home/BookCover";
@@ -30,10 +30,9 @@ export default function EmptyPage() {
   const search = outlet?.search ?? "";
   const setSearch = outlet?.setSearch;
 
-  const { books: apiBooks, loading, error, refetch } = useBooks();
+  const { books: allBooks, loading, error, refetch, createBook } = useBooks();
   const { user } = useUser();
 
-  const [addedBooks, setAddedBooks] = useState<Book[]>([]);
   const [selectedGenre, setSelectedGenre] = useState<string>("All");
   const [sortBy, setSortBy] = useState<SortOption>("rating");
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -46,14 +45,23 @@ export default function EmptyPage() {
   const [isAddOpen, setIsAddOpen] = useState(false);
 
   useEffect(() => {
+    const controller = new AbortController();
+    bookService
+      .getSavedIds(controller.signal)
+      .then((ids) => setSavedIds(ids))
+      .catch(() => {
+        // Keep localStorage fallback if API is offline
+      });
+    return () => controller.abort();
+  }, []);
+
+  useEffect(() => {
     try {
       localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify(savedIds));
     } catch {
       // Ignore storage quota errors
     }
   }, [savedIds]);
-
-  const allBooks = useMemo(() => [...addedBooks, ...apiBooks], [addedBooks, apiBooks]);
 
   const genreStats = useMemo(() => {
     const counts = new Map<string, number>();
@@ -133,6 +141,12 @@ export default function EmptyPage() {
     setSavedIds((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
     );
+    bookService
+      .toggleSaved(id)
+      .then((res) => setSavedIds(res.savedIds))
+      .catch(() => {
+        // Keep optimistic UI state on transient failure
+      });
   }
 
   function resetFilters() {
@@ -143,8 +157,8 @@ export default function EmptyPage() {
     setMinRating(0);
   }
 
-  function handleAddBook(newBook: Book) {
-    setAddedBooks((prev) => [newBook, ...prev]);
+  async function handleAddBook(newBook: NewBookInput) {
+    await createBook(newBook);
     setIsAddOpen(false);
   }
 

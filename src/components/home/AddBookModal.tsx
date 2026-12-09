@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import type { Book } from "../../hooks/bookService";
+import type { NewBookInput } from "../../hooks/bookService";
 
 type AddBookModalProps = {
-  onAdd: (book: Book) => void;
+  onAdd: (book: NewBookInput) => Promise<void>;
   onClose: () => void;
 };
 
@@ -19,18 +19,22 @@ export default function AddBookModal({ onAdd, onClose }: AddBookModalProps) {
   const [coverUrl, setCoverUrl] = useState("");
   const [description, setDescription] = useState("");
   const [inStock, setInStock] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   useEffect(() => {
     dialogRef.current?.showModal();
     titleInputRef.current?.focus();
   }, []);
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    if (!title.trim() || !author.trim()) return;
+    if (!title.trim() || !author.trim() || submitting) return;
 
-    const newBook: Book = {
-      id: `local-${Date.now()}`,
+    setSubmitting(true);
+    setSubmitError(null);
+
+    const newBook: NewBookInput = {
       title: title.trim(),
       author: author.trim(),
       genre: genre.trim() || undefined,
@@ -42,7 +46,12 @@ export default function AddBookModal({ onAdd, onClose }: AddBookModalProps) {
       inStock,
     };
 
-    onAdd(newBook);
+    try {
+      await onAdd(newBook);
+    } catch (err: unknown) {
+      setSubmitError(err instanceof Error ? err.message : "Could not save book");
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -52,21 +61,33 @@ export default function AddBookModal({ onAdd, onClose }: AddBookModalProps) {
       aria-labelledby="add-book-title"
       onCancel={(e) => {
         e.preventDefault();
-        onClose();
+        if (!submitting) onClose();
       }}
       onClick={(e) => {
-        if (e.target === dialogRef.current) onClose();
+        if (e.target === dialogRef.current && !submitting) onClose();
       }}
     >
       <form className="modal__content" onSubmit={handleSubmit}>
         <header className="modal__header">
           <h2 id="add-book-title">Add a book to the shelf</h2>
-          <button type="button" className="modal__close" aria-label="Close" onClick={onClose}>
+          <button
+            type="button"
+            className="modal__close"
+            aria-label="Close"
+            disabled={submitting}
+            onClick={onClose}
+          >
             ×
           </button>
         </header>
 
         <div className="modal__body">
+          {submitError && (
+            <p className="add-book-modal__error" role="alert">
+              {submitError}
+            </p>
+          )}
+
           <label className="field">
             <span className="field__label">Title</span>
             <input
@@ -174,11 +195,16 @@ export default function AddBookModal({ onAdd, onClose }: AddBookModalProps) {
         </div>
 
         <footer className="modal__footer">
-          <button type="button" className="home-btn home-btn--ghost" onClick={onClose}>
+          <button
+            type="button"
+            className="home-btn home-btn--ghost"
+            disabled={submitting}
+            onClick={onClose}
+          >
             Cancel
           </button>
-          <button type="submit" className="home-btn home-btn--primary">
-            Add to Shelf
+          <button type="submit" className="home-btn home-btn--primary" disabled={submitting}>
+            {submitting ? "Saving..." : "Add to Shelf"}
           </button>
         </footer>
       </form>
