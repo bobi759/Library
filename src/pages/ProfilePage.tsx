@@ -86,6 +86,7 @@ export default function ProfilePage() {
             {visibleBooks.map((book) => (
               <BookCard
                 key={book.id}
+                
                 book={book}
                 onRate={(rating) => rateBook(book.id, rating)}
               />
