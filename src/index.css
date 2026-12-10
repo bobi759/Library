@@ -1,25 +1,44 @@
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
+  /* ---------- Colour palette ---------- */
+  --color-bg: #f7f1e8; /* page background */
+  --color-surface: #fcf9f4; /* cards, sidebar, popups */
+  --color-field: #ffffff; /* form inputs */
+  --color-border: #ddccb8; /* borders, dividers, tags */
+  --color-soft: #cdb496; /* hover / soft fills */
+  --color-accent: #c39d76; /* decoration only: stars, progress, icons – never text */
+  --color-text-muted: #78472b; /* secondary text, labels */
+  --color-text: #3b1d14; /* main text, headings */
+  --color-primary: #78472b; /* main buttons, links */
+  --color-primary-hover: #3b1d14;
+  --color-on-primary: #ffffff; /* text on primary buttons */
+  --color-header: #3b1d14; /* navbar background */
+  --color-on-header: #ddccb8; /* text and icons on the navbar */
+  --color-error: #a33b2b;
+  --color-focus-ring: rgba(120, 71, 43, 0.2);
   --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+    rgba(59, 29, 20, 0.12) 0 10px 15px -3px, rgba(59, 29, 20, 0.06) 0 4px 6px -2px;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  /* Older names from the Vite starter, mapped to the palette */
+  --text: var(--color-text-muted);
+  --text-h: var(--color-text);
+  --bg: var(--color-bg);
+  --border: var(--color-border);
+  --code-bg: var(--color-surface);
+  --accent: var(--color-primary);
+  --accent-bg: rgba(120, 71, 43, 0.1);
+  --accent-border: rgba(120, 71, 43, 0.5);
+  --social-bg: rgba(252, 249, 244, 0.5);
+
+  /* ---------- Fonts ---------- */
+  --sans: 'Lora', Georgia, 'Times New Roman', serif;
+  --heading: 'Lora', Georgia, 'Times New Roman', serif;
   --mono: ui-monospace, Consolas, monospace;
 
   font: 18px/145% var(--sans);
   letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
+  color-scheme: light;
+  color: var(--color-text);
+  background: var(--color-bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -30,31 +49,18 @@
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #ffffff;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+/* Inputs and buttons don't inherit the page font by default */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 #root {
   max-width: 100%;
   margin: 0 auto;
   text-align: center;
-  border-inline: 1px solid var(--border);
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -86,7 +92,7 @@ h2 {
   line-height: 118%;
   letter-spacing: -0.24px;
   margin: 0 0 8px;
-  @media (max-width: 100%) {
+  @media (max-width: 1024px) {
     font-size: 20px;
   }
 }
