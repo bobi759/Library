@@ -7,6 +7,7 @@ import type { HeaderOutletContext } from "../components/header/headerContext";
 import BookCover from "../components/home/BookCover";
 import BookDetailModal from "../components/home/BookDetailModal";
 import AddBookModal from "../components/home/AddBookModal";
+import ErrorPage from "./ErrorPage";
 import "../components/profile/EditProfileModal.css";
 import "./EmptyPage.css";
 
@@ -184,16 +185,14 @@ export default function EmptyPage() {
 
   if (error) {
     return (
-      <div className="home-page">
-        <div className="state-panel state-panel--error" role="alert">
-          <p className="state-panel__eyebrow">Catalog unavailable</p>
-          <h2>We couldn’t open the bookshelf right now</h2>
-          <p className="state-panel__copy">{error}</p>
-          <button type="button" className="home-btn home-btn--primary" onClick={() => refetch()}>
-            Try again
-          </button>
-        </div>
-      </div>
+      <ErrorPage
+        code={503}
+        eyebrow="Catalog Unavailable"
+        title="We couldn’t open the bookshelf right now."
+        message="Make sure the local API server is running and try fetching the catalog again."
+        details={error}
+        onRetry={() => refetch()}
+      />
     );
   }
 

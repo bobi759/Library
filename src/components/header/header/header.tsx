@@ -15,7 +15,7 @@ export default function Header() {
 
   function handleSearchChange(value: string) {
     setSearch(value);
-    if (location.pathname === "/profile" && value.trim().length > 0) {
+    if (location.pathname !== "/" && value.trim().length > 0) {
       navigate("/");
     }
   }
