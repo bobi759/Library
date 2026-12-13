@@ -1,4 +1,4 @@
-import type { Book } from "../../data/MockProfile";
+import type { ProfileBook as Book } from "../../hooks/userService";
 import StarRating from "./StarRating";
 
 type BookCardProps = {

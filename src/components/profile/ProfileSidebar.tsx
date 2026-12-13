@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { UserProfile } from "../../data/MockProfile";
+import type { UserProfile } from "../../hooks/userService";
 
 type ProfileSidebarProps = {
   user: UserProfile;

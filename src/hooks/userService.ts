@@ -1,22 +1,28 @@
-import type { Book as ProfileBook, UserProfile } from "../data/MockProfile";
+import { requestJson } from "./api";
 
-const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? "";
+export type Shelf = "reading" | "read" | "want";
 
-async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${API_BASE}${path}`, {
-    headers: {
-      "Content-Type": "application/json",
-      ...(init?.headers ?? {}),
-    },
-    ...init,
-  });
+export type ProfileBook = {
+  id: number;
+  title: string;
+  author: string;
+  cover: string;
+  shelf: Shelf;
+  pages: number;
+  currentPage?: number;
+  finishedAt?: string;
+  rating?: number;
+};
 
-  if (!response.ok) {
-    throw new Error(`Request failed (${response.status})`);
-  }
-
-  return response.json() as Promise<T>;
-}
+export type UserProfile = {
+  name: string;
+  username: string;
+  avatar: string;
+  bio: string;
+  joined: string;
+  favoriteGenres: string[];
+  readingGoal: number;
+};
 
 export const userService = {
   getCurrentUser(signal?: AbortSignal): Promise<UserProfile> {

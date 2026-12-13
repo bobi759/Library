@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import type { UserProfile } from "../../data/MockProfile";
+import type { UserProfile } from "../../hooks/userService";
 import "./EditProfileModal.css";
 
 type EditProfileModalProps = {

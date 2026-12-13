@@ -13,19 +13,6 @@ import "./HomePage.css";
 
 type SortOption = "rating" | "newest" | "title" | "pages";
 
-const SAVED_STORAGE_KEY = "bythebook_saved_ids";
-
-function loadSavedIds(): string[] {
-  try {
-    const raw = localStorage.getItem(SAVED_STORAGE_KEY);
-    if (!raw) return [];
-    const parsed: unknown = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === "string") : [];
-  } catch {
-    return [];
-  }
-}
-
 export default function HomePage() {
   const outlet = useOutletContext<HeaderOutletContext | undefined>();
   const search = outlet?.search ?? "";
@@ -41,7 +28,7 @@ export default function HomePage() {
   const [savedOnly, setSavedOnly] = useState(false);
   const [minRating, setMinRating] = useState<number>(0);
 
-  const [savedIds, setSavedIds] = useState<string[]>(loadSavedIds);
+  const [savedIds, setSavedIds] = useState<string[]>([]);
   const [activeBook, setActiveBook] = useState<Book | null>(null);
   const [isAddOpen, setIsAddOpen] = useState(false);
 
@@ -51,18 +38,10 @@ export default function HomePage() {
       .getSavedIds(controller.signal)
       .then((ids) => setSavedIds(ids))
       .catch(() => {
-        // Keep localStorage fallback if API is offline
+        // Leave savedIds empty if backend is unreachable
       });
     return () => controller.abort();
   }, []);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify(savedIds));
-    } catch {
-      // Ignore storage quota errors
-    }
-  }, [savedIds]);
 
   const genreStats = useMemo(() => {
     const counts = new Map<string, number>();
@@ -76,8 +55,8 @@ export default function HomePage() {
   }, [allBooks]);
 
   const favoriteGenreSet = useMemo(
-    () => new Set(user.favoriteGenres.map((g) => g.toLowerCase())),
-    [user.favoriteGenres],
+    () => new Set((user?.favoriteGenres ?? []).map((g) => g.toLowerCase())),
+    [user],
   );
 
   const featuredBook = useMemo(() => {
@@ -196,7 +175,7 @@ export default function HomePage() {
     );
   }
 
-  const firstName = user.name.split(" ")[0] || "Reader";
+  const firstName = user?.name.split(" ")[0] || "Reader";
 
   return (
     <div className="home-page">

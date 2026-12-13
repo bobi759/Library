@@ -3,13 +3,9 @@ import ProfileSidebar from "../../components/profile/ProfileSidebar.tsx";
 import ReadingChallenge from "../../components/profile/ReadingChallenge.tsx";
 import BookCard from "../../components/profile/BookCard.tsx";
 import EditProfileModal from "../../components/profile/EditProfileModal.tsx";
-import {
-  mockBooks,
-  type Book,
-  type Shelf,
-} from "../../data/MockProfile.ts";
+import ErrorPage from "../ErrorPage/ErrorPage.tsx";
 import { useUser } from "../../context/UserContext.ts";
-import { userService } from "../../hooks/userService.ts";
+import { userService, type ProfileBook, type Shelf } from "../../hooks/userService.ts";
 import "./ProfilePage.css";
 
 const SHELVES: { id: Shelf; label: string }[] = [
@@ -20,17 +16,24 @@ const SHELVES: { id: Shelf; label: string }[] = [
 
 export default function ProfilePage() {
   const [activeShelf, setActiveShelf] = useState<Shelf>("reading");
-  const [books, setBooks] = useState<Book[]>(mockBooks);
-  const { user, setUser } = useUser();
+  const [books, setBooks] = useState<ProfileBook[]>([]);
+  const [booksLoading, setBooksLoading] = useState(true);
+  const [booksError, setBooksError] = useState<string | null>(null);
+  const { user, loading: userLoading, error: userError, setUser, refetchUser } = useUser();
   const [isEditing, setIsEditing] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
     userService
       .getProfileBooks(controller.signal)
-      .then((loaded) => setBooks(loaded))
-      .catch(() => {
-        // Keep fallback mockBooks if backend is unavailable
+      .then((loaded) => {
+        setBooks(loaded);
+        setBooksLoading(false);
+      })
+      .catch((err: unknown) => {
+        if (err instanceof Error && err.name === "AbortError") return;
+        setBooksError(err instanceof Error ? err.message : "Failed to load shelf books");
+        setBooksLoading(false);
       });
 
     return () => controller.abort();
@@ -39,8 +42,40 @@ export default function ProfilePage() {
   function rateBook(id: number, rating: number | undefined) {
     setBooks((prev) => prev.map((b) => (b.id === id ? { ...b, rating } : b)));
     userService.rateProfileBook(id, rating).catch(() => {
-      // Keep optimistic rating if persistence fails
+      // Keep optimistic rating on transient failure
     });
+  }
+
+  if (userLoading || booksLoading) {
+    return <p className="shelf-empty">Loading profile...</p>;
+  }
+
+  const errorMessage = userError ?? booksError;
+  if (errorMessage || !user) {
+    return (
+      <ErrorPage
+        code={503}
+        eyebrow="Profile Unavailable"
+        title="We couldn’t load your reading profile."
+        message="Make sure the local API server is running and try again."
+        details={errorMessage ?? undefined}
+        onRetry={() => {
+          refetchUser();
+          setBooksLoading(true);
+          setBooksError(null);
+          userService
+            .getProfileBooks()
+            .then((loaded) => {
+              setBooks(loaded);
+              setBooksLoading(false);
+            })
+            .catch((err: unknown) => {
+              setBooksError(err instanceof Error ? err.message : "Failed to load shelf books");
+              setBooksLoading(false);
+            });
+        }}
+      />
+    );
   }
 
   const countOn = (shelf: Shelf) =>
@@ -102,7 +137,6 @@ export default function ProfilePage() {
             {visibleBooks.map((book) => (
               <BookCard
                 key={book.id}
-                
                 book={book}
                 onRate={(rating) => rateBook(book.id, rating)}
               />
