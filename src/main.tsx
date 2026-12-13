@@ -2,12 +2,12 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Routes, Route } from "react-router";
 import "./index.css";
-import EmptyPage from "./pages/EmptyPage.tsx";
-import ProfilePage from "./pages/ProfilePage.tsx";
-import ErrorPage from "./pages/ErrorPage.tsx";
+import HomePage from "./pages/HomePage/HomePage.tsx";
+import ProfilePage from "./pages/ProfilePage/ProfilePage.tsx";
+import ErrorPage from "./pages/ErrorPage/ErrorPage.tsx";
 import ErrorBoundary from "./components/ErrorBoundary.tsx";
-import Header from "./components/header/header/Header.tsx";
 import UserProvider from "./context/UserProvider.tsx";
+import Header from "./components/header/header/header.tsx";
 
 const rootElement = document.getElementById("root");
 
@@ -22,7 +22,7 @@ createRoot(rootElement).render(
         <ErrorBoundary>
           <Routes>
             <Route element={<Header />}>
-              <Route path="/" element={<EmptyPage />} />
+              <Route path="/" element={<HomePage />} />
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="*" element={<ErrorPage />} />
             </Route>

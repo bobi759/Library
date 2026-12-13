@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
-import ProfileSidebar from "../components/profile/ProfileSidebar";
-import ReadingChallenge from "../components/profile/ReadingChallenge";
-import BookCard from "../components/profile/BookCard";
-import EditProfileModal from "../components/profile/EditProfileModal";
+import ProfileSidebar from "../../components/profile/ProfileSidebar.tsx";
+import ReadingChallenge from "../../components/profile/ReadingChallenge.tsx";
+import BookCard from "../../components/profile/BookCard.tsx";
+import EditProfileModal from "../../components/profile/EditProfileModal.tsx";
 import {
   mockBooks,
   type Book,
   type Shelf,
-} from "../data/MockProfile";
-import { useUser } from "../context/UserContext";
-import { userService } from "../hooks/userService";
+} from "../../data/MockProfile.ts";
+import { useUser } from "../../context/UserContext.ts";
+import { userService } from "../../hooks/userService.ts";
 import "./ProfilePage.css";
 
 const SHELVES: { id: Shelf; label: string }[] = [

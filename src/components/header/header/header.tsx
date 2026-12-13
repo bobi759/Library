@@ -1,11 +1,10 @@
-// src/components/Header.tsx
 import { useState } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router";
 import "./Header.css";
-import SearchBar from "../searchBar/SearchBar";
-import ProfilePicture from "../profilePicture/ProfilePicture";
-import Notification from "../notification/Notification";
-import Logo from "../logo/Logo";
+import ProfilePicture from "../profilePicture/profilePicture.tsx";
+import Notification from "../notification/notification.tsx";
+import Logo from "../logo/logo.tsx";
+import SearchBar from "../searchBar/searchBar.tsx";
 import type { HeaderOutletContext } from "../headerContext";
 
 export default function Header() {
@@ -31,17 +30,12 @@ export default function Header() {
     <>
       <header className="navbar-container">
         <div className="navbar-content">
-          {/* Left: Brand Logo & Title */}
           <Logo />
-          {/* Center: Search Bar */}
           <form className="search-bar" onSubmit={handleSubmit} role="search">
-            {/* Search Magnifying Glass Icon */}
             <SearchBar value={search} onChange={handleSearchChange} />
           </form>
-          {/* Right: Notification Bell & Profile Avatar */}
           <div className="navbar-actions">
             <Notification />
-
             <ProfilePicture />
           </div>
         </div>

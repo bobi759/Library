@@ -1,15 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useOutletContext } from "react-router";
-import { useBooks } from "../hooks/useBook";
-import { bookService, type Book, type NewBookInput } from "../hooks/bookService";
-import { useUser } from "../context/UserContext";
-import type { HeaderOutletContext } from "../components/header/headerContext";
-import BookCover from "../components/home/BookCover";
-import BookDetailModal from "../components/home/BookDetailModal";
-import AddBookModal from "../components/home/AddBookModal";
-import ErrorPage from "./ErrorPage";
-import "../components/profile/EditProfileModal.css";
-import "./EmptyPage.css";
+import { useBooks } from "../../hooks/useBook.ts";
+import { bookService, type Book, type NewBookInput } from "../../hooks/bookService.ts";
+import { useUser } from "../../context/UserContext.ts";
+import type { HeaderOutletContext } from "../../components/header/headerContext.ts";
+import BookCover from "../../components/home/BookCover.tsx";
+import BookDetailModal from "../../components/home/BookDetailModal.tsx";
+import AddBookModal from "../../components/home/AddBookModal.tsx";
+import ErrorPage from "../ErrorPage/ErrorPage.tsx";
+import "../../components/profile/EditProfileModal.css";
+import "./HomePage.css";
 
 type SortOption = "rating" | "newest" | "title" | "pages";
 
@@ -26,7 +26,7 @@ function loadSavedIds(): string[] {
   }
 }
 
-export default function EmptyPage() {
+export default function HomePage() {
   const outlet = useOutletContext<HeaderOutletContext | undefined>();
   const search = outlet?.search ?? "";
   const setSearch = outlet?.setSearch;

@@ -275,7 +275,6 @@ export function createAppServer(store = new JsonStore()) {
         return;
       }
 
-      // User profile
       if (method === "GET" && pathname === "/api/profile") {
         const db = await store.readDb();
         sendJson(res, 200, db.user);
