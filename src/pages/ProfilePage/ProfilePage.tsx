@@ -46,6 +46,16 @@ export default function ProfilePage() {
     });
   }
 
+  function changePage(id: number, currentPage: number) {
+    const previousPage = books.find((b) => b.id === id)?.currentPage;
+    const setPage = (page: number | undefined) =>
+      setBooks((prev) => prev.map((b) => (b.id === id ? { ...b, currentPage: page } : b)));
+
+    setPage(currentPage);
+    // Go back to the old page if it wasn't saved, so progress isn't silently lost later
+    userService.updateCurrentPage(id, currentPage).catch(() => setPage(previousPage));
+  }
+
   if (userLoading || booksLoading) {
     return <p className="shelf-empty">Loading profile...</p>;
   }
@@ -139,6 +149,7 @@ export default function ProfilePage() {
                 key={book.id}
                 book={book}
                 onRate={(rating) => rateBook(book.id, rating)}
+                onPageChange={(page) => changePage(book.id, page)}
               />
             ))}
           </div>

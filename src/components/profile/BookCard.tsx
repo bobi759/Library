@@ -4,13 +4,22 @@ import StarRating from "./StarRating";
 type BookCardProps = {
   book: Book;
   onRate?: (rating: number | undefined) => void;
+  onPageChange: (page: number) => void;
 };
 
-export default function BookCard({ book, onRate }: BookCardProps) {
+export default function BookCard({ book, onRate, onPageChange }: BookCardProps) {
   const progress =
     book.currentPage !== undefined
       ? Math.round((book.currentPage / book.pages) * 100)
       : undefined;
+
+  function commitPage(input: HTMLInputElement) {
+    // Empty input keeps the old page; anything past the end becomes the last page
+    const page =
+      input.value === "" ? book.currentPage : Math.min(Number(input.value), book.pages);
+    input.value = String(page);
+    if (page !== undefined && page !== book.currentPage) onPageChange(page);
+  }
 
   return (
     <article className="book-card">
@@ -35,7 +44,29 @@ export default function BookCard({ book, onRate }: BookCardProps) {
           </div>
           <p className="book-card__progress-text">
             <span>
-              page {book.currentPage} of {book.pages}
+              page{" "}
+              <input
+                key={book.currentPage}
+                className="book-card__page-input"
+                type="text"
+                inputMode="numeric"
+                autoComplete="off"
+                aria-label={`Current page of ${book.title}, out of ${book.pages}`}
+                title="Edit your current page"
+                defaultValue={book.currentPage}
+                style={{ width: `${String(book.pages).length + 0.5}ch` }}
+                onFocus={(e) => e.currentTarget.select()}
+                onInput={(e) => {
+                  const digits = e.currentTarget.value.replace(/\D/g, "");
+                  if (digits !== e.currentTarget.value) e.currentTarget.value = digits;
+                }}
+                onBlur={(e) => commitPage(e.currentTarget)}
+                onKeyDown={(e) => {
+                  if (e.key === "Escape") e.currentTarget.value = String(book.currentPage);
+                  if (e.key === "Enter" || e.key === "Escape") e.currentTarget.blur();
+                }}
+              />{" "}
+              of {book.pages}
             </span>
             <strong>{progress}%</strong>
           </p>

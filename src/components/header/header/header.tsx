@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Outlet, useLocation, useNavigate } from "react-router";
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router";
 import "./Header.css";
 import ProfilePicture from "../profilePicture/profilePicture.tsx";
 import Notification from "../notification/notification.tsx";
@@ -35,6 +35,14 @@ export default function Header() {
             <SearchBar value={search} onChange={handleSearchChange} />
           </form>
           <div className="navbar-actions">
+            <nav className="navbar-links" aria-label="Main">
+              <NavLink to="/" end className="navbar-link">
+                Books
+              </NavLink>
+              <NavLink to="/blog" className="navbar-link">
+                Blog
+              </NavLink>
+            </nav>
             <Notification />
             <ProfilePicture />
           </div>

@@ -155,7 +155,7 @@
   "user": {
     "name": "Jane Reader",
     "username": "janereads",
-    "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop&q=80",
+    "avatar": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUsOXym11ZWslrEd0Q_LuoZyRzwd0tuyYj2lL9J5AGfQ&s=10",
     "bio": "Fantasy and classics lover. Always reading two books at once.",
     "joined": "March 2025",
     "favoriteGenres": [
@@ -239,6 +239,157 @@
       "cover": "https://covers.openlibrary.org/b/isbn/9780743273565-M.jpg",
       "shelf": "want",
       "pages": 180
+    }
+  ],
+  "curators": [
+    {
+      "id": "elena-marsh",
+      "name": "Elena Marsh",
+      "role": "Fiction curator",
+      "bio": "Reads mostly novels, mostly at night. Looks after the fiction shelves."
+    },
+    {
+      "id": "tomas-reid",
+      "name": "Tomas Reid",
+      "role": "Sci-fi & fantasy curator",
+      "bio": "Came for the spaceships, stayed for the people inside them."
+    },
+    {
+      "id": "priya-nair",
+      "name": "Priya Nair",
+      "role": "Mystery & non-fiction curator",
+      "bio": "Guesses the ending out loud. Is usually wrong."
+    }
+  ],
+  "posts": [
+    {
+      "slug": "top-10-reads-of-2026",
+      "title": "My Top 10 Reads of 2026",
+      "category": "Top 10",
+      "excerpt": "Not the newest books of the year, but the ten I was happiest to have in my bag. Two centuries of reading, ranked.",
+      "curatorId": "elena-marsh",
+      "publishedAt": "2026-12-07",
+      "ranked": true,
+      "intro": [
+        "Most end-of-year lists are about what was published. This one is about what I read. Some of these were first visits, others were old favourites I wanted to argue with again.",
+        "The only rule was that I had to still be thinking about the book a month after finishing it."
+      ],
+      "picks": [
+        {
+          "bookId": "6",
+          "comment": "The book I pressed into the most hands this year. Miller takes a minor figure from the Odyssey and gives her centuries to work out who she is. Slow in the best way."
+        },
+        {
+          "bookId": "9",
+          "comment": "I reread it expecting comfort and found it sharper and funnier than I remembered. Nobody writes an awkward conversation like Austen."
+        },
+        {
+          "bookId": "2",
+          "comment": "Pure momentum. I do not usually stay up for orbital mechanics, but the friendship at its centre got me."
+        },
+        {
+          "bookId": "8",
+          "comment": "Klara notices everything and understands only some of it, and Ishiguro trusts you to see the gap. It is a quiet book that stays loud in your head."
+        },
+        {
+          "bookId": "12",
+          "comment": "Everyone quotes it, so it is easy to forget how good it is as a novel. The small domestic details hit harder than the slogans."
+        },
+        {
+          "bookId": "7",
+          "comment": "Give it a hundred pages. Once the vocabulary settles, the politics are as gripping as the sandworms."
+        },
+        {
+          "bookId": "10",
+          "comment": "Gorgeous sentences and a narrator I did not fully trust. I docked it a few places because the story is still waiting for its ending."
+        },
+        {
+          "bookId": "1",
+          "comment": "A simple idea, told kindly. I read it in one sitting on a bad day, which may be the ideal way to read it."
+        },
+        {
+          "bookId": "11",
+          "comment": "Fog, moorland and a family curse. Holmes is offstage for a good stretch, and Watson carries it better than you would expect."
+        },
+        {
+          "bookId": "4",
+          "comment": "I read it for the twist and enjoyed the trap being set even more. Go in knowing as little as possible."
+        }
+      ],
+      "closing": "Disagree with the order? Good. That is what the list is for."
+    },
+    {
+      "slug": "is-atomic-habits-worth-the-hype",
+      "title": "Is Atomic Habits Worth the Hype?",
+      "category": "Opinion",
+      "excerpt": "It is on every desk and in every airport. I finally read it with a pencil in hand to see what holds up.",
+      "curatorId": "priya-nair",
+      "publishedAt": "2026-11-18",
+      "ranked": false,
+      "intro": [
+        "I put this one off for years because I felt I had already absorbed it through other people's summaries. I was about half right."
+      ],
+      "picks": [
+        {
+          "bookId": "3",
+          "comment": "The core advice is practical: make good habits obvious and easy, and make bad ones awkward. If you have read other books on habits, parts will feel familiar, and it repeats itself. But it is clear, quick to read, and I am still using two ideas from it."
+        }
+      ],
+      "closing": "My verdict: worth it if you will try one thing from it this week. Skip it if you are only collecting advice."
+    },
+    {
+      "slug": "sci-fi-for-people-who-dont-like-sci-fi",
+      "title": "Sci-Fi for People Who Don't Like Sci-Fi",
+      "category": "Reading list",
+      "excerpt": "Three ways into the genre, from the gentlest first step to the deep end.",
+      "curatorId": "tomas-reid",
+      "publishedAt": "2026-10-02",
+      "ranked": false,
+      "intro": [
+        "When someone tells me they do not like science fiction, they usually mean they do not like one kind of it. Start at the top of this list and stop whenever you are happy."
+      ],
+      "picks": [
+        {
+          "bookId": "8",
+          "comment": "Start here if you like literary fiction. The technology stays in the background, and the questions about love and loneliness do not."
+        },
+        {
+          "bookId": "2",
+          "comment": "Start here if you like puzzles. Every chapter is a problem to solve, and it is far funnier than the premise suggests."
+        },
+        {
+          "bookId": "7",
+          "comment": "The deep end. Read it as a story about power, religion and ecology that happens to be set on another planet."
+        }
+      ],
+      "closing": "If none of these work, I will accept that you do not like sci-fi."
+    },
+    {
+      "slug": "three-mysteries-three-moods",
+      "title": "Three Mysteries for Three Moods",
+      "category": "Reading list",
+      "excerpt": "A fast one, a slow one and an old one. Pick by how your week is going.",
+      "curatorId": "priya-nair",
+      "publishedAt": "2026-09-10",
+      "ranked": false,
+      "intro": [
+        "People ask me for a good mystery as if there were one kind. What I want to know first is how tired you are."
+      ],
+      "picks": [
+        {
+          "bookId": "4",
+          "comment": "For when you want to be hooked. Short chapters, a silent suspect and a therapist who gets far too involved."
+        },
+        {
+          "bookId": "5",
+          "comment": "For when you want to slow down. The murder matters, but the marsh is the real main character."
+        },
+        {
+          "bookId": "11",
+          "comment": "For a rainy Sunday. It is over a century old and still knows how to end a chapter."
+        }
+      ],
+      "closing": "No spoilers in the comments at the returns desk, please."
     }
   ]
 }

@@ -1,0 +1,40 @@
+.curator-byline {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.curator-byline__avatar {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-header);
+  color: var(--color-on-header);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.curator-byline__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+.curator-byline__name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.curator-byline__meta {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.curator-byline__meta time {
+  white-space: nowrap;
+}

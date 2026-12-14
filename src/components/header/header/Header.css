@@ -79,6 +79,50 @@
   color: var(--color-accent);
 }
 
+.navbar-links {
+  display: flex;
+  gap: 1.5rem;
+  margin-right: 0.5rem;
+}
+
+.navbar-link {
+  position: relative;
+  padding: 0.35rem 0;
+  color: var(--color-on-header);
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+
+/* Underline that grows from the left on hover and stays on the current page */
+.navbar-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  border-radius: 1px;
+  background-color: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.navbar-link:hover::after,
+.navbar-link.active::after {
+  transform: scaleX(1);
+}
+
+.navbar-link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-link::after {
+    transition: none;
+  }
+}
+
 .search-bar {
   flex: 1;
   max-width: 600px; /* limits the input box from getting overly stretched */
@@ -182,6 +226,50 @@
   width: 100%;
   height: 100%;
   background: rgba(221, 204, 184, 0.25);
+}
+
+/* Small screens: search moves to its own row */
+@media (max-width: 760px) {
+  .navbar-content {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    padding: 0.75rem 1rem;
+    gap: 0.75rem 0.5rem;
+  }
+
+  .navbar-actions {
+    grid-area: 1 / 2;
+    justify-self: end;
+  }
+
+  .search-bar {
+    grid-area: 2 / 1 / auto / span 2;
+    max-width: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand-logo {
+    gap: 0.4rem;
+  }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+  }
+
+  .brand-name {
+    font-size: 1.15rem;
+  }
+
+  .navbar-actions {
+    gap: 0.5rem;
+  }
+
+  .navbar-links {
+    gap: 0.9rem;
+    margin-right: 0;
+  }
 }
 
 .main-content {

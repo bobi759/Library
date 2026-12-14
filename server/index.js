@@ -24,6 +24,36 @@ async function readBody(req) {
   return raw ? JSON.parse(raw) : {};
 }
 
+function postSummary(post) {
+  const { slug, title, category, excerpt, publishedAt } = post;
+  const books = post.picks.map((pick) => findBook(pick.bookId)).filter(Boolean);
+  return {
+    slug,
+    title,
+    category,
+    excerpt,
+    publishedAt,
+    curator: findCurator(post.curatorId),
+    bookCount: books.length,
+    previewBooks: books
+      .slice(0, 3)
+      .map(({ id, title, author, coverUrl }) => ({ id, title, author, coverUrl })),
+  };
+}
+
+function postDetail({ curatorId, picks, ...post }) {
+  return {
+    ...post,
+    curator: findCurator(curatorId),
+    picks: picks
+      .map(({ bookId, comment }) => ({ book: findBook(bookId), comment }))
+      .filter((pick) => pick.book),
+  };
+}
+
+const findBook = (id) => db.books.find((b) => b.id === id);
+const findCurator = (id) => db.curators.find((c) => c.id === id);
+
 const server = http.createServer(async (req, res) => {
   if (req.method === "OPTIONS") {
     res.writeHead(204, headers);
@@ -82,6 +112,18 @@ const server = http.createServer(async (req, res) => {
     if (body.currentPage !== undefined) book.currentPage = body.currentPage;
 
     return json(res, 200, book);
+  }
+
+  if (req.method === "GET" && pathname === "/api/posts") {
+    const newestFirst = [...db.posts].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+    return json(res, 200, newestFirst.map(postSummary));
+  }
+
+  const postMatch = pathname.match(/^\/api\/posts\/([^/]+)$/);
+  if (req.method === "GET" && postMatch) {
+    const post = db.posts.find((p) => p.slug === postMatch[1]);
+    if (!post) return json(res, 404, { error: "Post not found" });
+    return json(res, 200, postDetail(post));
   }
 
   return json(res, 404, { error: "Not found" });

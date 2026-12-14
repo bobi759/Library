@@ -46,4 +46,11 @@ export const userService = {
       body: JSON.stringify({ rating: rating ?? null }),
     });
   },
+
+  updateCurrentPage(id: number, currentPage: number): Promise<ProfileBook> {
+    return requestJson<ProfileBook>(`/api/profile/books/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify({ currentPage }),
+    });
+  },
 };

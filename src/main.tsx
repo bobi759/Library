@@ -4,6 +4,8 @@ import { BrowserRouter, Routes, Route } from "react-router";
 import "./index.css";
 import HomePage from "./pages/HomePage/HomePage.tsx";
 import ProfilePage from "./pages/ProfilePage/ProfilePage.tsx";
+import BlogPage from "./pages/BlogPage/BlogPage.tsx";
+import BlogPostPage from "./pages/BlogPostPage/BlogPostPage.tsx";
 import ErrorPage from "./pages/ErrorPage/ErrorPage.tsx";
 import ErrorBoundary from "./components/ErrorBoundary.tsx";
 import UserProvider from "./context/UserProvider.tsx";
@@ -24,6 +26,8 @@ createRoot(rootElement).render(
             <Route element={<Header />}>
               <Route path="/" element={<HomePage />} />
               <Route path="/profile" element={<ProfilePage />} />
+              <Route path="/blog" element={<BlogPage />} />
+              <Route path="/blog/:slug" element={<BlogPostPage />} />
               <Route path="*" element={<ErrorPage />} />
             </Route>
           </Routes>
